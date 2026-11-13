@@ -97,21 +97,17 @@ export const UpdatePlanModal: React.FC<UpdatePlanModalProps> = ({
   if (!salon) return null;
 
   const planTiers = backendPlans.map((p) => {
-    const durationLabel =
-      p.duration_days != null
-        ? `/ ${p.duration_days} ${p.duration_days === 1 ? "Day" : "Days"}`
-        : (p.billing_cycle || "");
-
+    const tag = (p.billing_cycle || "").startsWith("/") ? (p.billing_cycle || "") : `/ ${(p.billing_cycle || "") }`;
     return {
       id: p.uuid || p.code || String(p.id),
       name: p.name,
       code: p.code,
-    price:
+      price:
         p.formatted_price === "Free"
           ? "Free"
-          : `${p.formatted_price} ${durationLabel}`.trim(),
+          : `${p.formatted_price} ${tag}`.trim(),
       duration_days: p.duration_days || 30,
-    features: p.description,
+      features: p.description,
     };
   });
 
@@ -176,7 +172,7 @@ export const UpdatePlanModal: React.FC<UpdatePlanModalProps> = ({
               </div>
               <div className="flex items-center gap-1.5 text-[11px] text-emerald-600 dark:text-emerald-400 font-medium">
                 <FileText className="h-3 w-3 shrink-0" />
-                <span>Invoice will be recorded as PAID and PDF will be generated & stored on Cloudinary</span>
+                <span>Invoice will be recorded as PAID and PDF will be generated & stored on Salon Owner Portal.</span>
               </div>
             </div>
           )}
@@ -216,7 +212,7 @@ export const UpdatePlanModal: React.FC<UpdatePlanModalProps> = ({
                         isSelected
                           ? "border-primary bg-primary/5 ring-1 ring-primary"
                           : "border-border bg-card hover:border-foreground/30"
-                      }`}
+                        }`}
                     >
                       {isSelected && (
                         <CheckCircle2 className="h-4 w-4 text-primary absolute top-3 right-3" />
