@@ -92,7 +92,7 @@ export const CreatePlanModal: React.FC<CreatePlanModalProps> = ({
           amount: Number(data.amount),
           duration_days: Number(data.duration_days),
           billing_cycle: data.billing_cycle || undefined,
-          badge: data.badge || undefined,
+          badge: data.badge?.trim() ? data.badge.trim() : null,
           description: data.description || undefined,
         })
       );

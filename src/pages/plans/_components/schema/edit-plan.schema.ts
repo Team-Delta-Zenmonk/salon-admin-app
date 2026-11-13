@@ -34,6 +34,13 @@ export const editPlanSchema = z.object({
     .max(50, "Billing cycle tag cannot exceed 50 characters")
     .optional()
     .or(z.literal("")),
+  badge: z
+    .string()
+    .trim()
+    .max(50, "Badge cannot exceed 50 characters")
+    .optional()
+    .nullable()
+    .or(z.literal("")),
   code: z
     .string()
     .trim()

@@ -57,6 +57,7 @@ export const getCreatePlanSchema = (currencyCode?: string) => {
         .trim()
         .max(50, "Badge cannot exceed 50 characters")
         .optional()
+        .nullable()
         .or(z.literal("")),
       description: z
         .string()

@@ -8,6 +8,7 @@ export interface UpdatePlanPayload {
   billing_cycle?: string;
   duration_days?: number;
   code?: string;
+  badge?: string | null;
 }
 
 export interface CreatePlanPayload {
@@ -17,7 +18,7 @@ export interface CreatePlanPayload {
   billing_cycle?: string;
   description?: string;
   code?: string;
-  badge?: string;
+  badge?: string | null;
 }
 
 export interface ListPlansParams {

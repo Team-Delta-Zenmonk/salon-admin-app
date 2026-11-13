@@ -56,6 +56,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ isOpen, onClose, p
         description: plan.description || "",
         billing_cycle: plan.billing_cycle || "",
         duration_days: plan.duration_days || 30,
+        badge: plan.badge || "",
       });
       clearErrors();
     }
@@ -83,6 +84,7 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ isOpen, onClose, p
             description: data.description ? data.description.trim() : null,
             billing_cycle: data.billing_cycle || undefined,
             duration_days: Number(data.duration_days),
+            badge: data.badge?.trim() ? data.badge.trim() : null,
           },
         }),
       );
@@ -161,6 +163,12 @@ export const EditPlanModal: React.FC<EditPlanModalProps> = ({ isOpen, onClose, p
           <label className="block text-xs font-semibold text-foreground mb-1">Billing Cycle Tag (Optional)</label>
           <Input {...register("billing_cycle")} maxLength={50} placeholder="e.g. / mo, / yr, trial" />
           {errors.billing_cycle && <p className="mt-1 text-xs text-destructive">{errors.billing_cycle.message}</p>}
+        </div>
+
+        <div>
+          <label className="block text-xs font-semibold text-foreground mb-1">Badge Label (Optional)</label>
+          <Input {...register("badge")} maxLength={50} placeholder="e.g. Best Value, Popular, Special Offer" />
+          {errors.badge && <p className="mt-1 text-xs text-destructive">{errors.badge.message}</p>}
         </div>
 
 

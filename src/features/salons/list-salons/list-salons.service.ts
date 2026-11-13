@@ -57,7 +57,7 @@ export interface BackendPlan {
   description: string;
   duration_days: number;
   is_active: boolean;
-  badge?: string;
+  badge?: string | null;
 }
 
 export const listSalonsService = async (params: ListSalonsParams = {}): Promise<ListSalonsResponse> => {
