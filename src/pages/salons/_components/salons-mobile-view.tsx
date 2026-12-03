@@ -10,11 +10,13 @@ export interface SalonsMobileViewProps {
   hasMore: boolean;
   isLoading: boolean;
   onLoadMore: () => void;
-  onExtendTrial: (salon: SalonItem) => void;
-  onOverridePlan: (salon: SalonItem) => void;
-  onToggleStatus: (salon: SalonItem) => void;
-  onUpdatePlan: (salon: SalonItem) => void;
-  onUpdateDuration: (salon: SalonItem) => void;
+  onExtendTrial?: (salon: SalonItem) => void;
+  onOverridePlan?: (salon: SalonItem) => void;
+  onToggleStatus?: (salon: SalonItem) => void;
+  onUpdatePlan?: (salon: SalonItem) => void;
+  onUpdateDuration?: (salon: SalonItem) => void;
+  onRetryMigration?: (salon: SalonItem) => void;
+  retryingUuid?: string | null;
 }
 
 export const SalonsMobileView: React.FC<SalonsMobileViewProps> = ({
@@ -27,6 +29,8 @@ export const SalonsMobileView: React.FC<SalonsMobileViewProps> = ({
   onToggleStatus,
   onUpdatePlan,
   onUpdateDuration,
+  onRetryMigration,
+  retryingUuid,
 }) => {
   const isLoadingRef = useRef(isLoading);
   const hasMoreRef = useRef(hasMore);
@@ -87,6 +91,8 @@ export const SalonsMobileView: React.FC<SalonsMobileViewProps> = ({
         onToggleStatus={onToggleStatus}
         onUpdatePlan={onUpdatePlan}
         onUpdateDuration={onUpdateDuration}
+        onRetryMigration={onRetryMigration}
+        retryingUuid={retryingUuid}
       />
 
       {isLoading && (

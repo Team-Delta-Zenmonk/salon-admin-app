@@ -11,6 +11,8 @@ export interface SalonItem {
   is_active: boolean;
   is_onboarded?: boolean;
   registered_by?: string;
+  schema_name?: string | null;
+  schema_status?: "pending" | "success" | "failed";
   subscription_status: SubscriptionStatus;
   subscription_plan: SubscriptionPlan;
   trial_ends_at?: string | null;
@@ -27,6 +29,8 @@ export interface ListSalonsParams {
   status?: string;
   plan?: string;
   is_active?: boolean | string;
+  schema_status?: "pending" | "success" | "failed";
+  exclude_schema_status?: "pending" | "success" | "failed";
   search?: string;
 }
 
@@ -62,6 +66,39 @@ export interface BackendPlan {
 
 export const listSalonsService = async (params: ListSalonsParams = {}): Promise<ListSalonsResponse> => {
   const res = await axiosInstance.get<ListSalonsResponse>("/admin/salons", { params });
+  return res.data;
+};
+
+export interface SalonMigrationErrorResponse {
+  salon_uuid: string;
+  schema_name: string | null;
+  schema_status: "pending" | "success" | "failed";
+  migration: {
+    uuid: string;
+    schema_name: string;
+    status: "pending" | "success" | "failed";
+    error_message: string | null;
+    error_stack: string | null;
+    migrated_at: string | null;
+    created_at: string;
+  } | null;
+}
+
+export const getSalonMigrationErrorService = async (
+  uuid: string
+): Promise<SalonMigrationErrorResponse> => {
+  const res = await axiosInstance.get<SalonMigrationErrorResponse>(
+    `/admin/salons/${uuid}/migration-error`
+  );
+  return res.data;
+};
+
+export const retrySalonProvisionService = async (
+  uuid: string
+): Promise<{ message: string; salon_uuid: string; schema_name: string; schema_status: string }> => {
+  const res = await axiosInstance.post(
+    `/admin/salons/${uuid}/retry-provision`
+  );
   return res.data;
 };
 

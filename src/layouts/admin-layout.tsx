@@ -6,6 +6,7 @@ import {
   Menu,
   X,
   CreditCard,
+  AlertTriangle,
 } from "lucide-react";
 import { useAppDispatch } from "@/store/hooks";
 import { logout } from "@/features/auth/auth.slice";
@@ -38,6 +39,11 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
       name: "Plan Pricing",
       path: "/plans",
       icon: CreditCard,
+    },
+    {
+      name: "Migration Errors",
+      path: "/migration-errors",
+      icon: AlertTriangle,
     },
   ];
 

@@ -6,6 +6,7 @@ import { AdminLayout } from "@/layouts/admin-layout";
 import { LoginPage } from "@/pages/login";
 import { DashboardPage } from "@/pages/dashboard";
 import { PlansPage } from "@/pages/plans";
+import { MigrationErrorsPage } from "@/pages/migration-errors";
 
 import { NotFoundPage } from "@/pages/not-found";
 
@@ -29,6 +30,7 @@ export const AppRoutes: React.FC = () => {
           <Route element={<AdminLayoutWrapper />}>
             <Route path="/dashboard" element={<DashboardPage />} />
             <Route path="/plans" element={<PlansPage />} />
+            <Route path="/migration-errors" element={<MigrationErrorsPage />} />
           </Route>
         </Route>
 

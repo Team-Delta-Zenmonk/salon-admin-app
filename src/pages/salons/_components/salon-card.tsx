@@ -14,11 +14,13 @@ import { SalonActions } from "./salon-actions";
 
 export interface SalonCardProps {
   salon: SalonItem;
-  onExtendTrial: (salon: SalonItem) => void;
-  onOverridePlan: (salon: SalonItem) => void;
-  onToggleStatus: (salon: SalonItem) => void;
-  onUpdatePlan: (salon: SalonItem) => void;
-  onUpdateDuration: (salon: SalonItem) => void;
+  onExtendTrial?: (salon: SalonItem) => void;
+  onOverridePlan?: (salon: SalonItem) => void;
+  onToggleStatus?: (salon: SalonItem) => void;
+  onUpdatePlan?: (salon: SalonItem) => void;
+  onUpdateDuration?: (salon: SalonItem) => void;
+  onRetryMigration?: (salon: SalonItem) => void;
+  retryingUuid?: string | null;
 }
 
 export const SalonCard: React.FC<SalonCardProps> = ({
@@ -28,6 +30,8 @@ export const SalonCard: React.FC<SalonCardProps> = ({
   onToggleStatus,
   onUpdatePlan,
   onUpdateDuration,
+  onRetryMigration,
+  retryingUuid,
 }) => {
   const {
     targetDate,
@@ -71,6 +75,17 @@ export const SalonCard: React.FC<SalonCardProps> = ({
             className="capitalize text-[10px] font-semibold text-foreground bg-muted px-1.5 py-0.5 rounded border border-border"
           />
           <SalonStatusBadge salon={salon} />
+          <SalonActions
+            salon={salon}
+            onExtendTrial={onExtendTrial}
+            onOverridePlan={onOverridePlan}
+            onToggleStatus={onToggleStatus}
+            onUpdatePlan={onUpdatePlan}
+            onUpdateDuration={onUpdateDuration}
+            onRetryMigration={onRetryMigration}
+            retryingUuid={retryingUuid}
+            menuOnMultiple
+          />
         </div>
       </div>
 
@@ -135,20 +150,9 @@ export const SalonCard: React.FC<SalonCardProps> = ({
         </div>
       </div>
 
-      <div className="space-y-2 pt-1 border-t border-border/40">
-        <div className="flex items-center justify-between text-[10px] text-muted-foreground">
-          <span>Joined</span>
-          <span className="font-medium text-foreground">{formatDate(salon.created_at)}</span>
-        </div>
-
-        <SalonActions
-          salon={salon}
-          onExtendTrial={onExtendTrial}
-          onOverridePlan={onOverridePlan}
-          onToggleStatus={onToggleStatus}
-          onUpdatePlan={onUpdatePlan}
-          onUpdateDuration={onUpdateDuration}
-        />
+      <div className="flex items-center justify-between text-[10px] text-muted-foreground pt-1 border-t border-border/40">
+        <span>Joined</span>
+        <span className="font-medium text-foreground">{formatDate(salon.created_at)}</span>
       </div>
     </div>
   );
@@ -156,11 +160,13 @@ export const SalonCard: React.FC<SalonCardProps> = ({
 
 export interface SalonsCardsProps {
   salons: SalonItem[];
-  onExtendTrial: (salon: SalonItem) => void;
-  onOverridePlan: (salon: SalonItem) => void;
-  onToggleStatus: (salon: SalonItem) => void;
-  onUpdatePlan: (salon: SalonItem) => void;
-  onUpdateDuration: (salon: SalonItem) => void;
+  onExtendTrial?: (salon: SalonItem) => void;
+  onOverridePlan?: (salon: SalonItem) => void;
+  onToggleStatus?: (salon: SalonItem) => void;
+  onUpdatePlan?: (salon: SalonItem) => void;
+  onUpdateDuration?: (salon: SalonItem) => void;
+  onRetryMigration?: (salon: SalonItem) => void;
+  retryingUuid?: string | null;
 }
 
 export const SalonsCards: React.FC<SalonsCardsProps> = ({
@@ -170,6 +176,8 @@ export const SalonsCards: React.FC<SalonsCardsProps> = ({
   onToggleStatus,
   onUpdatePlan,
   onUpdateDuration,
+  onRetryMigration,
+  retryingUuid,
 }) => {
   return (
     <div className="divide-y divide-border">
@@ -182,6 +190,8 @@ export const SalonsCards: React.FC<SalonsCardsProps> = ({
           onToggleStatus={onToggleStatus}
           onUpdatePlan={onUpdatePlan}
           onUpdateDuration={onUpdateDuration}
+          onRetryMigration={onRetryMigration}
+          retryingUuid={retryingUuid}
         />
       ))}
     </div>

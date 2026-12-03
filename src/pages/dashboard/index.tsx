@@ -54,7 +54,14 @@ export const DashboardPage: React.FC = () => {
   });
 
   useEffect(() => {
-    dispatch(listSalonsAction({ page: 1, limit: DEFAULT_PAGE_LIMIT, isAppend: false }));
+    dispatch(
+      listSalonsAction({
+        page: 1,
+        limit: DEFAULT_PAGE_LIMIT,
+        exclude_schema_status: "failed",
+        isAppend: false,
+      })
+    );
   }, [dispatch]);
 
   useEffect(() => {
@@ -86,7 +93,14 @@ export const DashboardPage: React.FC = () => {
     setSelectedPlan("all");
     setSelectedStatuses([]);
     const pageToFetch = typeof targetPage === "number" ? targetPage : page;
-    dispatch(listSalonsAction({ page: Math.max(1, pageToFetch), limit: DEFAULT_PAGE_LIMIT, isAppend: false }));
+    dispatch(
+      listSalonsAction({
+        page: Math.max(1, pageToFetch),
+        limit: DEFAULT_PAGE_LIMIT,
+        exclude_schema_status: "failed",
+        isAppend: false,
+      })
+    );
   };
 
   const handleRefresh = () => {

@@ -27,11 +27,13 @@ export interface SalonsTableProps {
   onRetry?: () => void;
   onPageChange?: (page: number) => void;
   onLoadMore?: () => void;
-  onExtendTrial: (salon: SalonItem) => void;
-  onOverridePlan: (salon: SalonItem) => void;
-  onToggleStatus: (salon: SalonItem) => void;
-  onUpdatePlan: (salon: SalonItem) => void;
-  onUpdateDuration: (salon: SalonItem) => void;
+  onExtendTrial?: (salon: SalonItem) => void;
+  onOverridePlan?: (salon: SalonItem) => void;
+  onToggleStatus?: (salon: SalonItem) => void;
+  onUpdatePlan?: (salon: SalonItem) => void;
+  onUpdateDuration?: (salon: SalonItem) => void;
+  onRetryMigration?: (salon: SalonItem) => void;
+  retryingUuid?: string | null;
 }
 
 export const SalonsTable: React.FC<SalonsTableProps> = ({
@@ -51,6 +53,8 @@ export const SalonsTable: React.FC<SalonsTableProps> = ({
   onToggleStatus,
   onUpdatePlan,
   onUpdateDuration,
+  onRetryMigration,
+  retryingUuid,
 }) => {
   if (isLoading && salons.length === 0) {
     return (
@@ -100,8 +104,8 @@ export const SalonsTable: React.FC<SalonsTableProps> = ({
               <col className="w-[8%]" />
               <col className="w-[10%]" />
               <col className="w-[20%]" />
-              <col className="w-[12%]" />
-              <col className="w-32" />
+              <col className="w-[10%]" />
+              <col className="w-[2%]" />
             </colgroup>
             <thead className="bg-muted/40 text-[11px] font-bold uppercase tracking-wider text-muted-foreground border-b border-border">
               <tr>
@@ -111,7 +115,7 @@ export const SalonsTable: React.FC<SalonsTableProps> = ({
                 <th className="py-2.5 px-4">Status</th>
                 <th className="py-2.5 px-4">Plan/Trial Expiry</th>
                 <th className="py-2.5 px-4">Created</th>
-                            <th className="py-2.5 px-4 sm:px-6 text-right w-32">Actions</th>
+                <th className="py-2.5 px-3 sm:px-4 text-right w-[1%] whitespace-nowrap">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border font-sans">
@@ -209,7 +213,7 @@ export const SalonsTable: React.FC<SalonsTableProps> = ({
                       {formatDate(salon.created_at)}
                     </td>
 
-                    <td className="py-2.5 px-4 sm:px-6 text-right">
+                    <td className="py-2.5 px-3 sm:px-4 text-right whitespace-nowrap">
                       <SalonActions
                         salon={salon}
                         onExtendTrial={onExtendTrial}
@@ -217,6 +221,9 @@ export const SalonsTable: React.FC<SalonsTableProps> = ({
                         onToggleStatus={onToggleStatus}
                         onUpdatePlan={onUpdatePlan}
                         onUpdateDuration={onUpdateDuration}
+                        onRetryMigration={onRetryMigration}
+                        retryingUuid={retryingUuid}
+                        menuOnMultiple
                         className="justify-end"
                       />
                     </td>
@@ -249,6 +256,8 @@ export const SalonsTable: React.FC<SalonsTableProps> = ({
         onToggleStatus={onToggleStatus}
         onUpdatePlan={onUpdatePlan}
         onUpdateDuration={onUpdateDuration}
+        onRetryMigration={onRetryMigration}
+        retryingUuid={retryingUuid}
       />
     </>
   );
