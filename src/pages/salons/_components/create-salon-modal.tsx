@@ -4,7 +4,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Building2,
   Mail,
-  Phone,
   Lock,
   Globe,
   AlertCircle,
@@ -18,6 +17,7 @@ import {
 import { Modal } from "@/components/ui/modal";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CountryPhoneField } from "@/components/ui/country-phone-input";
 import { PlanSelect } from "@/components/ui/plan-select";
 import { useAppDispatch, useAppSelector } from "@/store/hooks";
 import { createSalonAction } from "@/features/salons/create-salon/create-salon.action";
@@ -53,6 +53,7 @@ export const CreateSalonModal: React.FC<CreateSalonModalProps> = ({
 
   const {
     register,
+    control,
     handleSubmit,
     watch,
     setValue,
@@ -278,7 +279,7 @@ export const CreateSalonModal: React.FC<CreateSalonModalProps> = ({
           </div>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4">
           <Input
             label="Owner Email Address *"
             type="email"
@@ -288,18 +289,16 @@ export const CreateSalonModal: React.FC<CreateSalonModalProps> = ({
             error={errors.email?.message}
           />
 
-          <Input
+          <CountryPhoneField
+            id="phone"
+            name="phone"
+            control={control}
             label={
               <span>
                 Phone Number <span className="text-muted-foreground font-normal">(Optional)</span>
               </span>
             }
-            id="phone"
-            type="tel"
-            placeholder="+1 (555) 019-2834"
-            {...register("phone")}
-            leftIcon={<Phone className="h-4 w-4" />}
-            error={errors.phone?.message}
+            placeholder="5550192834"
           />
         </div>
 

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidInternationalPhone } from "@/common/phone.utils";
 import {
   SUBSCRIPTION_PLAN,
   DISCOUNT_TYPE,
@@ -20,9 +21,14 @@ export const createSalonSchema = (backendPlans: BackendPlan[] = []) =>
       email: z.string().min(1, "Required").email("Invalid email address").max(100, "Maximum 100 characters"),
       phone: z
         .string()
-        .max(10, "Maximum 10 digits allowed")
-        .regex(/^[0-9]*$/, "Only digits 0-9 are allowed")
-        .optional(),
+        .trim()
+        .max(20, "Maximum 20 characters allowed")
+        .refine(
+          (val) => !val || isValidInternationalPhone(val),
+          "Please enter a valid international phone number (e.g. +14155552671)"
+        )
+        .optional()
+        .or(z.literal("")),
       password: z.string().min(8, "Password must be at least 8 characters").max(50, "Maximum 50 characters"),
       trial_days: z.coerce.number().min(1, "Minimum 1 day").max(90, "Maximum 90 days"),
       plan: z.string().min(1, "Please select a plan"),
